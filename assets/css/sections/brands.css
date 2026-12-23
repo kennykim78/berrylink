@@ -58,9 +58,12 @@
   .brands{padding-top:12vw}
   .brands__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
   .brands__wordmark{font-size:clamp(24px,7vw,40px)}
+  /* 홀수 개일 때 마지막 로고는 가운데 */
+  .brands__item:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 12px);justify-self:center}
 }
 @media (min-width:768px){
-  /* 14개 브랜드 시 마지막 행 2개 아이템(아이클리어·리즈랩)을 2·3열에 중앙 배치 */
-  .brands__item:nth-child(13):nth-last-child(2){grid-column:2}
+  /* 15개 브랜드: 마지막 행 3개(ImVITA·아이클리어·리즈랩)를 가운데 정렬 (8열 = 로고당 2칸) */
+  .brands__list{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .brands__item{grid-column:span 2}
+  .brands__item:nth-child(13):nth-last-child(3){grid-column:2 / span 2}
 }
-
